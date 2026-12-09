@@ -13,6 +13,12 @@ for (const c of chars) {
     throw new Error("entry line contains a control character");
   }
 }
+if (chars.some((c) => { const n = c.codePointAt(0) as number; return n === 10 || n === 13; })) {
+  throw new Error("entry line must not contain a newline");
+}
+if (LINE !== LINE.trim()) {
+  throw new Error("entry line must not have leading or trailing whitespace");
+}
 
 const rawOut = process.env.MAKEFUN_OUTPUT_DIR;
 const outDir = rawOut !== undefined && rawOut !== "" && isAbsolute(rawOut) ? rawOut : "/output";
